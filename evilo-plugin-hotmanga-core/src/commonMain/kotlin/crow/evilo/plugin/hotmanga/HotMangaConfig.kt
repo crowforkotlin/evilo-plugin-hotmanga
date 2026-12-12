@@ -13,14 +13,14 @@ data class HotMangaConfig(
 
     companion object {
         const val PLUGIN_ID = "crow.evilo.source.hotmanga"
-        const val PRIMARY_CONTENT_URL = "https://mapi.hotmangasg.com"
-        const val SECONDARY_CONTENT_URL = "https://mapi.hotmangasd.com"
+
+        // The mapi.hotmangas* trio stopped resolving in public DNS (NXDOMAIN, verified
+        // 2026-12-12); the Cloudflare family serves the same API and now leads.
+        const val PRIMARY_CONTENT_URL = "https://mapi.elfgjfghkk.club"
+        const val SECONDARY_CONTENT_URL = "https://mapi.fgjfghkkcenter.club"
         val API_BASE_URLS: Set<String> = setOf(
             PRIMARY_CONTENT_URL,
             SECONDARY_CONTENT_URL,
-            "https://mapi.hotmangasf.com",
-            "https://mapi.elfgjfghkk.club",
-            "https://mapi.fgjfghkkcenter.club",
             "https://mapi.fgjfghkk.club",
         )
         val LIST_BASE_URLS: Set<String> = API_BASE_URLS

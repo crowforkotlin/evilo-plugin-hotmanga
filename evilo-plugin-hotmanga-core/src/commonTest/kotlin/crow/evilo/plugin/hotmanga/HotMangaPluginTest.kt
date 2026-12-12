@@ -175,12 +175,19 @@ class HotMangaPluginTest {
     }
 
     @Test
+    fun transportFailuresRotateToTheNextMirrorInsteadOfAborting() {
+        val operation = PluginOperation(PluginOperationKind.CONTENT, MediaKind.MANGA, chapter = chapter)
+        val retried = resume(operation, start(operation), "", status = HOTMANGA_TRANSPORT_FAILURE_STATUS)
+        assertTrue(assertNotNull(retried.request).url.startsWith(HotMangaConfig.SECONDARY_CONTENT_URL))
+    }
+
+    @Test
     fun mirrorsRetryOnlyHttpEnvelopeAndMissingPayloadFailuresAndThenStop() {
         val operation = PluginOperation(PluginOperationKind.CONTENT, MediaKind.MANGA, chapter = chapter)
         var step = resume(operation, start(operation), "error", 503)
         assertTrue(assertNotNull(step.request).url.startsWith(HotMangaConfig.SECONDARY_CONTENT_URL))
         step = resume(operation, step, """{"code":200,"results":{"chapter":{"contents":[]}}}""")
-        assertTrue(assertNotNull(step.request).url.startsWith("https://mapi.hotmangasf.com/"))
+        assertTrue(assertNotNull(step.request).url.startsWith("https://mapi.fgjfghkk.club/"))
         repeat(HotMangaConfig.API_BASE_URLS.size - 3) {
             step = resume(operation, step, """{"code":200,"results":null}""")
         }

@@ -34,7 +34,7 @@ class HotMangaGuestContractTest {
         val operation = PluginOperation(PluginOperationKind.SEARCH, MediaKind.MANGA, "example")
         val step = PluginJson.decodeFromString<PluginStep>(plugin.start(PluginJson.encodeToString(operation)))
         val request = assertNotNull(step.request)
-        assertEquals("https://mapi.hotmangasg.com/api/v3/search/comic?platform=3&q=example&limit=20&offset=0&free_type=1&_update=true", request.url)
+        assertEquals(HotMangaConfig.PRIMARY_CONTENT_URL + "/api/v3/search/comic?platform=3&q=example&limit=20&offset=0&free_type=1&_update=true", request.url)
         assertEquals("2024.04.28", request.headers["version"])
         assertEquals("com.manga2020.app", request.headers["X-Requested-With"])
     }

@@ -17,6 +17,10 @@ import kotlin.time.Clock
 
 internal const val HOTMANGA_GROUPS = "hotmanga.chapter_groups.v1"
 internal const val HOTMANGA_ORIGIN = "hotmanga.content_origin"
+
+/** The host may answer a failed exchange with this status instead of aborting it. */
+internal const val HOTMANGA_TRANSPORT_FAILURE_STATUS = 0
+
 private const val GROUP_CACHE_SECONDS = 300L
 internal const val MAX_CHAPTER_GROUPS = 64
 internal const val MAX_IMAGE_PAGES = 2000
@@ -290,8 +294,10 @@ internal class HotMangaParser(
     private inline fun <reified T> readResults(response: SourceResponse): T {
         require(response.body.encodeToByteArray().size <= 2 * 1024 * 1024) { "HotManga API response exceeds 2 MiB." }
         if (response.statusCode !in 200..299) {
+            // Status 0 means no response was received at all; another mirror may answer.
             throw HotMangaApiException(response.statusCode, null, "HotManga HTTP ${response.statusCode}.",
-                retryable = response.statusCode in setOf(403, 404, 408, 421, 425) || response.statusCode in 500..599)
+                retryable = response.statusCode == HOTMANGA_TRANSPORT_FAILURE_STATUS ||
+                    response.statusCode in setOf(403, 404, 408, 421, 425) || response.statusCode in 500..599)
         }
         val envelope = try {
             HotMangaJson.decodeFromString<HotMangaEnvelope>(response.body.removePrefix("\uFEFF"))
