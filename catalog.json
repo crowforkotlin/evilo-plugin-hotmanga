@@ -1,4 +1,49 @@
 {
   "name": "HotManga plugins",
-  "plugins": []
+  "plugins": [
+    {
+      "authors": [
+        "evilo contributors"
+      ],
+      "overseas": true,
+      "nsfw": true,
+      "description": "HotManga manga catalog, search, metadata, chapter groups and image pages using the reviewed mapi routes and anonymous browser identity. No login, cartoons, proxy or dynamic domain discovery.",
+      "createdAt": "2026-11-20",
+      "id": "crow.evilo.source.hotmanga",
+      "name": "HotManga",
+      "kinds": [
+        "manga"
+      ],
+      "languages": [
+        "zh"
+      ],
+      "protocol": {
+        "optionalCapabilities": [
+          "configuration.filters.v1",
+          "http.transport-failure.v1",
+          "media.library.v1"
+        ]
+      },
+      "sourceUrl": "https://github.com/crowforkotlin/evilo-plugin-hotmanga",
+      "iconUrl": "https://raw.githubusercontent.com/crowforkotlin/evilo-plugin-hotmanga/package-v1.0.2/releases/1.0.2/icon.png",
+      "availableVersions": [
+        {
+          "version": "1.0.2",
+          "versionCode": 3,
+          "manifestUrl": "https://raw.githubusercontent.com/crowforkotlin/evilo-plugin-hotmanga/package-v1.0.2/releases/1.0.2/manifest.wlm",
+          "sourceRevision": "775f5ced4b216eae73108faefc27dc3399d3cac1",
+          "sourceArchiveUrl": "https://raw.githubusercontent.com/crowforkotlin/evilo-plugin-hotmanga/package-v1.0.2/releases/1.0.2/crow.evilo.source.hotmanga-1.0.2-sources.zip",
+          "sourceArchiveSha256": "ba2c150887240189a3b003c4cbfb6e8fb866992a63942ae87b2a4ad1527a944c",
+          "publishedAt": "2027-01-01T00:00:00Z",
+          "sourceUrl": "https://github.com/crowforkotlin/evilo-plugin-hotmanga/tree/775f5ced4b216eae73108faefc27dc3399d3cac1",
+          "signing": {
+            "algorithm": "Ed25519",
+            "keyId": "publisher-a92d6ec19592ddea73d85204d6d7b59b18070450fdf22d37a12fa72c932fd298",
+            "publicKeyHex": "76fce7550ab7f7015c48c2087d37fd5cadc8fea7befa4de66ca3374fce558319"
+          },
+          "manifestSha256": "632d5e3273ed29e9d10ba2e605b5eaa6a70a69f47ee8f0009a83018f39158b64"
+        }
+      ]
+    }
+  ]
 }
