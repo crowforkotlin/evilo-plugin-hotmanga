@@ -1,8 +1,7 @@
 # Publishing a signed HotManga release
 
-The repository has no published package yet. `catalog.json` intentionally lists
-no plugin until an actual export supplies signed files and measured hashes.
-Configuration below is not evidence of a completed signing or publication.
+Subscribe to the raw `main/catalog.json` URL from the README. Only immutable
+packages exported from tagged revisions are listed. Never hand-edit the hashes.
 
 ## Publisher identity
 
@@ -28,15 +27,14 @@ Edit `evilo-plugin-hotmanga/plugin-spec.json` before a new release. Keep plugin 
 `crow.evilo.source.hotmanga`. `descriptor.version` must match a new `vX.Y.Z`
 source tag and `descriptor.versionCode` must exceed every published code.
 Never move an old tag or replace exported bytes for an existing release.
-The first source version is `1.0.0`, code `1`; it is not yet a signed release.
 
 The coordinator/operator owns repository creation, remote setup, commits,
-pushes, tags and release dispatch. None was performed during implementation.
+pushes, tags and release dispatch.
 
 ## Manual commands
 
 JDK 21 and a compatible Node.js are required. Tests and export are separate
-operations, requiring separate authorization. No command in this section was run.
+operations, requiring separate authorization.
 
 ```sh
 ./gradlew :evilo-plugin-hotmanga-core:jvmTest -Pevilo.useLocalSdk

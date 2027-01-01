@@ -268,7 +268,9 @@ internal class HotMangaParser(
         return MediaItem(
             id = MediaId(sourceId, MediaKind.MANGA, id),
             title = title,
-            url = hotMangaDetailsUrl(origin, id),
+            // Library references are public, query-free identities. Requests rebuild the
+            // fixed platform parameter from the qualified ID, never from persisted input.
+            url = hotMangaDetailsUrl(origin, id).substringBefore('?'),
             coverUrl = cover?.takeIf { it.isNotBlank() }?.let(::hotMangaImageUrl) ?: fallback?.coverUrl,
             description = brief ?: fallback?.description,
             authors = authors,

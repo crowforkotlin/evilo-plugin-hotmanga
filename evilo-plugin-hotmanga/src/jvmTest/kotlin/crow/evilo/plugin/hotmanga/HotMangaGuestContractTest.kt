@@ -26,6 +26,7 @@ class HotMangaGuestContractTest {
         assertEquals("HotManga", described.name)
         assertEquals(setOf(MediaKind.MANGA), described.kinds)
         assertEquals(listOf("zh"), described.languages)
+        assertEquals(true, "media.library.v1" in described.protocol.optionalCapabilities)
     }
 
     @Test

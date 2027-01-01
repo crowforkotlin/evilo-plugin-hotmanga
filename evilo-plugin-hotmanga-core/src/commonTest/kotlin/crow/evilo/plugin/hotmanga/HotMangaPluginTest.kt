@@ -117,6 +117,22 @@ class HotMangaPluginTest {
     }
 
     @Test
+    fun savedWorksReopenWithoutQueriesOrCachedGroupExtensions() {
+        val list = PluginOperation(PluginOperationKind.SEARCH, MediaKind.MANGA)
+        val result = resume(list, start(list), catalogJson(0, 1..1, 1)).result!!
+        val entry = result.items.single()
+        assertEquals(HotMangaConfig.PRIMARY_CONTENT_URL + "/api/v3/comic2/comic-1", entry.url)
+        val saved = MediaItem(entry.id, entry.title, entry.url)
+        val details = PluginOperation(PluginOperationKind.DETAILS, MediaKind.MANGA, item = saved)
+        val step = start(details)
+        assertEquals(entry.url + "?platform=3", step.request?.url)
+        val refreshed = resume(details, step, detailsJson().replace("example", "comic-1")).result!!.details!!
+        assertEquals(entry.url, refreshed.url)
+        val chapters = start(PluginOperation(PluginOperationKind.CHAPTERS, MediaKind.MANGA, item = refreshed))
+        assertTrue(assertNotNull(chapters.request).url.contains("/comic-1/group/default/chapters"))
+    }
+
+    @Test
     fun detailsMapMetadataAndCacheGroupsForFiveMinutes() {
         val operation = PluginOperation(PluginOperationKind.DETAILS, MediaKind.MANGA, item = item)
         val detail = assertNotNull(resume(operation, start(operation), """{"code":"200","results":{
